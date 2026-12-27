@@ -1,0 +1,25 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Compile C++ to EXE
+        run: g++ -static -O2 main.cpp -o msdos-prompt.exe
+
+      - name: Create Release and Upload EXE
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: MS-DOS Prompt v1.0.0
+          body: "First official release of MS-DOS Prompt for Modern Windows."
+          files: msdos-prompt.exe
